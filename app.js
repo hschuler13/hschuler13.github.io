@@ -2,8 +2,15 @@
 // https://css-tricks.com/forums/topic/horizontal-centering-of-an-absolute-element/
 const draggable = document.getElementById('draggable');
 const draggableAbout = document.getElementById('draggableAbout');
+const draggableEducation = document.getElementById('draggableEducation');
+const draggableSkills = document.getElementById('draggableSkills');
 const draggableExperience = document.getElementById('draggableExperience');
+const draggableExtracurriculars = document.getElementById('draggableExtracurriculars');
 const draggableProjects = document.getElementById('draggableProjects');
+const draggableContact = document.getElementById('draggableContact');
+
+var parent = document.querySelector('.parent');
+var parentRect = parent.getBoundingClientRect();
 
 let offsetX, offsetY;
 
@@ -51,7 +58,11 @@ function toggleRight(divName){
 
 //draggableDiv(draggable)
 draggableDiv(draggableAbout)
+draggableDiv(draggableEducation)
+draggableDiv(draggableSkills)
 draggableDiv(draggableExperience)
+draggableDiv(draggableExtracurriculars)
 draggableDiv(draggableProjects)
+draggableDiv(draggableContact)
 
 //Projects - remember to add project links
