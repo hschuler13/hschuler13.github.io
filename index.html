@@ -12,28 +12,10 @@
         align-items: center;
         height: 100vh;
         margin: 0;
-        background-color: #0e0e0e;
-        color: #f0f0f0;
+        background-color: #470012;
+        color: #d4c9b7;
         font-family: "inter";
       }
-      #draggable {
-        width: 100px;
-        height: 100px;
-        background-color: #3498db;
-        color: white;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        border-radius: 10px;
-        cursor: pointer;
-        user-select: none; /* prevent text selection while dragging */
-      }
-      .notClickable {
-        padding-left: 1%;
-        padding-right: 1%;
-        cursor: default;
-      }
-      /* left:0; right:0; centers it but then it lags or whateva, fix this */
       .toggleDiv {
         position: absolute;
         position: absolute;
@@ -41,9 +23,10 @@
   top: 50%;
   -webkit-transform: translate(-50%, -50%);
   transform: translate(-50%, -50%);
-        background-color: #0e0e0e;
+        background-color: #d4c9b7;
         border-style: solid;
-        border-color: #f0f0f0;
+        border-color: #3c3536;
+        color: #3c3536;
         border-width: 1%;
         border-radius: 20px;
         padding: 2%;
@@ -73,12 +56,18 @@
       #draggableContact {
         display: none;
       }
+      .clickable{
+                border-radius: 5px;
+        margin: 5px;
+        padding: 5px;
+      }
       .clickable:hover {
-        color: pink;
+        background-color: #d4c9b7;
+        color:#470012;
         cursor: pointer;
       }
       .lucide-x:hover{
-        color: pink;
+        color: #470012;
       }
       h1 {
         margin-bottom: 1%;
@@ -86,67 +75,54 @@
       h3 {
         margin-top: 1%;
       }
+
       a:link{
-        color: #f0f0f0;
+        color: #3c3536;
       }
       a:hover{
-        color: pink;
+        color: #470012;
       }
       a:active{
-        color: pink;
+        color: #470012;
       }
       a:visited{
-        color: pink;
+        color: #470012;
       }
-      * { cursor: url(normalSelect.cur), auto !important;}
+      * { cursor: url(portfolio.cur), auto !important;}
     </style>
   </head>
   <body>
     <div class="parent">
-      <div style="text-align: center; align-items: center">
-          <div style="text-align: center; align-items: center">
+      <div style="text-align: center; display: flex;">
+          <div id="leftDiv" style="display: flex; flex-direction: column;">
+            <img src="me_img.svg">
             <h1><b>Helena Schuler</b></h1>
-            <h3>Full Stack Developer</h3>
+            <h3>Researcher & Developer</h3>
           </div>
-    
+                    <div id="centerDiv" style="padding: 25px;"></div>
           <div
+            id = "rightDiv"
             style="
-              display: flex;
+              display: flex; 
+              flex-direction: column;
               text-align: center;
-              align-items: center;
-              justify-content: center;
+              align-items: stretch;
+              justify-content:space-evenly;
             "
           >
             <p id="about" class="clickable" onclick="toggleDiv(draggableAbout)">
               about
             </p>
-            <p class="notClickable">|</p>
-            <div>
-              <p id="education" class="clickable" onclick="toggleDiv(draggableEducation)">
-                education
-              </p>
-            </div>
-            <p class="notClickable">|</p>
             <p id="skills" class="clickable" onclick="toggleDiv(draggableSkills)">
               skills
             </p>
-            <p class="notClickable">|</p>
             <p
               id="experience"
               class="clickable"
               onclick="toggleDiv(draggableExperience)"
             >
-              experience
+              <a>resume</a>
             </p>
-            <p class="notClickable">|</p>
-            <p
-              id="extracurriculars"
-              class="clickable"
-              onclick="toggleDiv(draggableExtracurriculars)"
-            >
-              extracurriculars
-            </p>
-            <p class="notClickable">|</p>
             <p
               id="projects"
               class="clickable"
@@ -154,47 +130,44 @@
             >
               projects
             </p>
-            <p class="notClickable">|</p>
-            <div class="clickable">
               <p
                 id="contact"
+                class="clickable"
                 onclick="toggleDiv(draggableContact)"
               >
                 contact
               </p>
-            </div>
           </div>
       </div>
-
-
-      <!-- <div id="draggable">Drag Me!</div> -->
-      <div id="draggableAbout" class="toggleDiv">
-        <div style="display: flex; justify-content: space-between">
-          <h1>About</h1>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="lucide lucide-x-icon lucide-x"
-            style="margin-top: auto; margin-bottom: auto"
-            onclick="toggleDiv(draggableAbout)"
-          >
-            <path d="M18 6 6 18" />
-            <path d="m6 6 12 12" />
-          </svg>
-        </div>
-        <p>
-          Hello! I'm Helena. I'm a senior in computer science with a
-          concentration in software engineering. Web development is my specialty. I am currently working in the RISE Lab under Dr. Fronchetti. Additionally, I am currently a Supplemental Instructor for Data Structures & Algorithms, and formally for Discrete Structures. Feel free to contact me with any inquires.
-        </p>
+ 
+    </div>
+        <div id="draggableAbout" class="toggleDiv">
+          <div style="display: flex; justify-content: space-between">
+            <h1>About</h1>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-x-icon lucide-x"
+              style="margin-top: auto; margin-bottom: auto"
+              onclick="toggleDiv(draggableAbout)"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </div>
+          <p>
+            Hello! I'm Helena. I'm a masters student in computer science with a
+            concentration in software engineering. I am currently working in the RISE Lab under Dr. Fronchetti on solutions to improve healthcare communication education. In my free time, I like to read and hang out with my friends :)
+          </p>
       </div>
-      <div id="draggableEducation" class="toggleDiv">
+      <!-- <div id="draggableEducation" class="toggleDiv">
         <div style="display: flex; justify-content: space-between">
           <h1>Education</h1>
           <svg
@@ -223,8 +196,7 @@
             Honors: President’s Honor Roll, Dean’s List, Taylor Opportunity Program for Students (TOPS) Award recipient, President’s Aid recipient
           </p>
         </div>
-      </div>
-    </div>
+      </div> -->
     <div id="draggableSkills" class="toggleDiv">
         <div style="display: flex; justify-content: space-between">
           <h1>Skills</h1>
@@ -257,7 +229,7 @@
     </div>
       <div id="draggableExperience" class="toggleDiv">
         <div style="display: flex; justify-content: space-between">
-          <h1>Experience</h1>
+          <h1>Resume</h1>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="24"
@@ -276,44 +248,7 @@
             <path d="m6 6 12 12" />
           </svg>
         </div>
-        <h3>Supplemental Instructor</h3>
-        <h5>LSU College of Engineering | Part-time | Jan 2025 - Present </h5>
-        <ul>
-          <li>Host tutoring sessions to aid 100+ students and increase attendees grades by an average of 36%</li>
-          <li>Create 15+ lesson plans as well as worksheets to reinforce topics taught in class over a semester</li>
-          <li>Engage in weekly meetings with professor to address student concerns and evaluate effectiveness of tutoring sessions</li>
-          <li>Upload recordings of sessions online for those that cannot physically attend tutoring sessions with an average of 50+ views</li>
-          <li>Attend a minimum of 50% of class sessions for course being taught to set an example to other students in the class</li>
-        </ul>
-      </div>
-      <div id="draggableExtracurriculars" class="toggleDiv">
-        <div style="display: flex; justify-content: space-between">
-          <h1>Extracurriculars</h1>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="lucide lucide-x-icon lucide-x"
-            style="margin-top: auto; margin-bottom: auto"
-            onclick="toggleDiv(draggableExtracurriculars)"
-          >
-            <path d="M18 6 6 18" />
-            <path d="m6 6 12 12" />
-          </svg>
-        </div>
-        <h3>Webmaster</h3>
-        <h5>Society of Asian Scientists and Engineers (SASE) - Louisiana State University Chapter | May 2025 - Present</h5>
-        <ul>
-          <li>Organized 3-day hackathon competition in collaboration with GDSC that had 80+ attendees </li>
-          <li>Manage and update SASE’s website to provide accessible event information to 100+ active members</li>
-          <li>Collaborate with officers to create engaging events to help members become workplace ready</li>
-        </ul>
+          <p>You may download my resume here: </p><a href="resume_portfolio_v1.pdf">Download resume</a>
       </div>
     </div>
       <div id="draggableProjects" class="toggleDiv">
@@ -341,10 +276,6 @@
         <a href="https://github.com/hschuler13/git-together-app">gitTogether</a>
         <p>
           Website which gives personalized recommendations of good first issues from popular open source repositories on GitHub
-        </p>
-        <a href="https://www.saselsu.org/">SASE@LSU</a>
-        <p>
-          The official website of LSU's chapter of SASE
         </p>
       </div>
       <div id="draggableContact" class="toggleDiv">

@@ -1,113 +1,108 @@
-//TODO: fix divs so they stay bounded within the frame
-// https://css-tricks.com/forums/topic/horizontal-centering-of-an-absolute-element/
-const draggable = document.getElementById('draggable');
+
+// draggable elements 
 const draggableAbout = document.getElementById('draggableAbout');
-const draggableEducation = document.getElementById('draggableEducation');
 const draggableSkills = document.getElementById('draggableSkills');
 const draggableExperience = document.getElementById('draggableExperience');
-const draggableExtracurriculars = document.getElementById('draggableExtracurriculars');
 const draggableProjects = document.getElementById('draggableProjects');
 const draggableContact = document.getElementById('draggableContact');
 
-var parentClass = document.querySelector('.parent');
-var parentRect = parentClass.getBoundingClientRect();
-var toggleDivClass = document.querySelector('.toggleDiv');
-var toggleDivRect = toggleDivClass.getBoundingClientRect();
-var dragging = false;
+// make div draggable
+function draggableDiv(divName) {
 
-let offsetX, offsetY;
+    divName.addEventListener('mousedown', (e) => {
 
-function moveStart(e)
-	{
-		e.preventDefault();
-		dragging = true;
-	}
+        e.preventDefault();
 
-function moveEnd(e)
-	{
-		e.preventDefault();
-		dragging = false;
-	}
+        // get parent container
+        const parent = divName.parentElement;
 
-function moving(e)
-	{
-		e.preventDefault();
-		if( dragging )
-		{
-			if( (e.clientX >= parentRect.left && (e.clientX+toggleDivRect.width <= parentRect.right)) &&
-			  	(e.clientY >= parentRect.top && (e.clientY+toggleDivRect.height <= parentRect.bottom))  
-			  ){
-        //add toggleDivRect.width toggleDivRect.height accoints for
-			    toggleDivClass.style.left = `${e.clientX}px`;
-			    toggleDivClass.style.top = `${e.clientY}px`;
-			}
-      else{
-        //if mouse went out of bounds in Horizontal dir.
-        if(e.clientX+toggleDivRect.width >= parentRect.right){
-           toggleDivClass.style.left = `${parentRect.right-toggleDivRect.width}px`;
+        // calculate initial positions
+        const divRect = divName.getBoundingClientRect();
+
+        const offsetX = e.clientX - divRect.left;
+        const offsetY = e.clientY - divRect.top;
+
+        // track mouse movement
+        function mouseMoveHandler(e) {
+
+            // updated parent boundaries
+            const parentRect = parent.getBoundingClientRect();
+
+            // calculate new position relative to parent
+            let newLeft = e.clientX - parentRect.left - offsetX;
+            let newTop = e.clientY - parentRect.top - offsetY;
+
+            // restrict horz movement
+            newLeft = Math.max(
+                0,
+                Math.min(
+                    newLeft,
+                    parent.clientWidth - divName.offsetWidth
+                )
+            );
+
+            // Restrict vert movement
+            newTop = Math.max(
+                0,
+                Math.min(
+                    newTop,
+                    parent.clientHeight - divName.offsetHeight
+                )
+            );
+
+            // apply new position
+            divName.style.position = 'absolute';
+            divName.style.transform = 'none';
+            divName.style.left = `${newLeft}px`;
+            divName.style.top = `${newTop}px`;
         }
-        //if mouse went out of bounds in Vertical dir.
-        if(e.clientY+toggleDivRect.height >= parentRect.bottom){
-           toggleDivClass.style.top = `${parentRect.bottom-toggleDivRect.height}px`;
+
+        // stop dragging
+        function mouseUpHandler() {
+
+            document.removeEventListener('mousemove', mouseMoveHandler);
+            document.removeEventListener('mouseup', mouseUpHandler);
+
         }
-      }
-      
-		}			
- 
-	}
-	document.addEventListener('mousedown', moveStart);
-	document.addEventListener('mousemove', moving);
-	document.addEventListener('mouseup', moveEnd);
 
-function draggableDiv(divName){
-divName.addEventListener('mousedown', (e) => {
-    offsetX = e.clientX - divName.getBoundingClientRect().left;
-    offsetY = e.clientY - divName.getBoundingClientRect().top;
+        // event listeners
+        document.addEventListener('mousemove', mouseMoveHandler);
+        document.addEventListener('mouseup', mouseUpHandler);
 
-    document.addEventListener('mousemove', mouseMoveHandler);
-    document.addEventListener('mouseup', mouseUpHandler);
-});
+    });
 
-function mouseMoveHandler(e) {
-    divName.style.transform = 'none';
-    divName.style.left = `${e.clientX - offsetX}px`;
-    divName.style.top = `${e.clientY - offsetY}px`;
-    divName.style.position = 'absolute';
 }
 
-function mouseUpHandler() {
-    document.removeEventListener('mousemove', mouseMoveHandler);
-    document.removeEventListener('mouseup', mouseUpHandler);
-}
-}
+// toggle div visibility
+function toggleDiv(divName) {
 
-function toggleDiv(divName){
+    // find current div display settings
+    const displaySetting = window.getComputedStyle(divName).display;
 
-    // get display property of the target div
-    var displaySetting = divName.style.display;
+    // make div appear or dissapear
+    if (displaySetting === 'block') {
 
-    // toggle the display settings 
-    if (displaySetting == 'block') {
-      divName.style.display = 'none';
-      divName.style.right = 0;
+        divName.style.display = 'none';
+        divName.style.right = '0';
+
+    } else {
+
+        divName.style.display = 'block';
+
     }
-    else {
-      divName.style.display = 'block';
-      
-    }
+
 }
 
-function toggleRight(divName){
+// reset right style
+function toggleRight(divName) {
+
     divName.style.right = 'auto';
+
 }
 
-//draggableDiv(draggable)
-draggableDiv(draggableAbout)
-draggableDiv(draggableEducation)
-draggableDiv(draggableSkills)
-draggableDiv(draggableExperience)
-draggableDiv(draggableExtracurriculars)
-draggableDiv(draggableProjects)
-draggableDiv(draggableContact)
-
-//Projects - remember to add project links
+// declare draggable elements
+draggableDiv(draggableAbout);
+draggableDiv(draggableSkills);
+draggableDiv(draggableExperience);
+draggableDiv(draggableProjects);
+draggableDiv(draggableContact);
