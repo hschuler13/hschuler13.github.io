@@ -9,10 +9,55 @@ const draggableExtracurriculars = document.getElementById('draggableExtracurricu
 const draggableProjects = document.getElementById('draggableProjects');
 const draggableContact = document.getElementById('draggableContact');
 
-var parent = document.querySelector('.parent');
-var parentRect = parent.getBoundingClientRect();
+var parentClass = document.querySelector('.parent');
+var parentRect = parentClass.getBoundingClientRect();
+var toggleDivClass = document.querySelector('.toggleDiv');
+var toggleDivRect = toggleDivClass.getBoundingClientRect();
+var dragging = false;
 
 let offsetX, offsetY;
+
+function moveStart(e)
+	{
+		e.preventDefault();
+		dragging = true;
+	}
+
+function moveEnd(e)
+	{
+		e.preventDefault();
+		dragging = false;
+	}
+
+function moving(e)
+	{
+		e.preventDefault();
+		if( dragging )
+		{
+			if( (e.clientX >= parentRect.left && (e.clientX+toggleDivRect.width <= parentRect.right)) &&
+			  	(e.clientY >= parentRect.top && (e.clientY+toggleDivRect.height <= parentRect.bottom))  
+			  ){
+        //add toggleDivRect.width toggleDivRect.height accoints for
+			    toggleDivClass.style.left = `${e.clientX}px`;
+			    toggleDivClass.style.top = `${e.clientY}px`;
+			}
+      else{
+        //if mouse went out of bounds in Horizontal dir.
+        if(e.clientX+toggleDivRect.width >= parentRect.right){
+           toggleDivClass.style.left = `${parentRect.right-toggleDivRect.width}px`;
+        }
+        //if mouse went out of bounds in Vertical dir.
+        if(e.clientY+toggleDivRect.height >= parentRect.bottom){
+           toggleDivClass.style.top = `${parentRect.bottom-toggleDivRect.height}px`;
+        }
+      }
+      
+		}			
+ 
+	}
+	document.addEventListener('mousedown', moveStart);
+	document.addEventListener('mousemove', moving);
+	document.addEventListener('mouseup', moveEnd);
 
 function draggableDiv(divName){
 divName.addEventListener('mousedown', (e) => {
